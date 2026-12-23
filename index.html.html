@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>星光錯題練習室（雲端同步版）</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif;color:#202550;background:#f5f6ff}
+    *{box-sizing:border-box}
+    body{margin:0}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    header{background:#fff;border-bottom:1px solid #e9eafb;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{font-size:1.15rem;font-weight:850;color:#5142a7;display:flex;align-items:center;gap:9px}
+    .brand span{background:#6b59d8;color:#fff;border-radius:12px;padding:7px 10px;font-size:1rem}
+    nav{display:flex;gap:6px;flex-wrap:wrap}
+    nav button{border:0;background:transparent;color:#596181;padding:10px 13px;border-radius:10px}
+    nav button.active{background:#eeebff;color:#5642c0;font-weight:700}
+    main{max-width:1120px;margin:auto;padding:28px 22px 80px}
+    .hero{background:linear-gradient(120deg,#5544be,#8d7be7);border-radius:24px;color:#fff;padding:30px 34px;display:flex;justify-content:space-between;gap:20px}
+    .hero h1{font-size:1.95rem;margin:8px 0}
+    .hero p{line-height:1.75;margin:0;color:#edeaff}
+    .heroicon{font-size:3.8rem;align-self:center}
+    .eyebrow{font-size:.82rem;letter-spacing:.12em;font-weight:800;opacity:.92}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{background:#fff;border:1px solid #eaebf6;border-radius:19px;padding:22px;box-shadow:0 7px 25px #3d3e860e;margin-bottom:16px}
+    .card h3{margin:0 0 10px}
+    .card p,.muted{color:#6e7594;line-height:1.65;margin:6px 0}
+    .card strong.big{font-size:1.95rem;color:#5948c3}
+    .sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 14px}
+    h2{margin:0;font-size:1.35rem}
+    .btn{background:#6552cf;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:750;min-height:44px}
+    .btn.secondary{background:#f0edff;color:#5742bb}
+    .btn.danger{background:#fff0f0;color:#c0392b;border:1px solid #f5c6c6}
+    .btn.small{padding:7px 12px;min-height:34px;font-size:.88rem}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{background:#f0edff;color:#6251be;border-radius:999px;padding:6px 12px;font-size:.86rem;font-weight:600}
+    .tag.ok{background:#e9f8f1;color:#1f7a58}
+    .tag.warn{background:#fff6dc;color:#8a6200}
+    .tag.err{background:#fff0f0;color:#c0392b}
+    .lesson{max-width:800px;margin:auto}
+    .progress{height:9px;background:#e9e8f6;border-radius:9px;overflow:hidden;margin:16px 0}
+    .progress i{display:block;background:#8b79ec;height:100%;transition:width .3s}
+    .question{font-size:1.35rem;line-height:1.65;font-weight:750;margin:20px 0}
+    .options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .opt{border:2px solid #ececf7;background:#fff;text-align:left;border-radius:13px;padding:15px;min-height:56px;color:#30365d}
+    .opt:hover,.opt.selected{border-color:#7764e0;background:#f5f2ff}
+    .opt.correct{border-color:#4ba987;background:#e9f8f1}
+    .opt.wrong{border-color:#e6858a;background:#fff0f0}
+    .feedback{background:#f4f1ff;border-radius:16px;padding:18px;margin:18px 0;line-height:1.75}
+    .feedback h3{margin:0 0 6px;color:#5142b4}
+    .feedback p{margin:7px 0;color:#2e3358}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .notice{border-left:4px solid #e7b953;background:#fff9e8;padding:13px 16px;border-radius:8px;line-height:1.65;color:#6a5421;margin:12px 0}
+    .bar{height:9px;background:#eeedf7;border-radius:9px;overflow:hidden}
+    .bar i{display:block;background:#8c79e3;height:100%}
+    .concept{padding:14px 0;border-bottom:1px solid #f0f0f7}
+    .concept:last-child{border:0}
+    textarea,input,select{border:1px solid #dddfee;border-radius:10px;padding:10px 12px;width:100%;background:#fff}
+    textarea{min-height:170px}
+    label{display:block;font-size:.92rem;font-weight:600;color:#3e456b;margin:8px 0 4px}
+    svg{max-width:100%;height:auto}
+    .chart-label{font-size:12px;fill:#727999}
+    footer{text-align:center;color:#8c91a9;font-size:.88rem;margin:34px 0}
+    .small{font-size:.88rem}
+    .topic-card{text-align:left;color:inherit;transition:transform .15s;border:1px solid #eaebf6;cursor:pointer;margin-bottom:0}
+    .topic-card:hover{transform:translateY(-3px);border-color:#9c8de8}
+    .topic-icon{font-size:1.9rem;margin-bottom:10px}
+    .celebration{text-align:center;background:linear-gradient(135deg,#fff1ba,#ffe7f5,#e9e4ff);border:2px solid #e8c55b;border-radius:20px;padding:22px;margin:18px 0;color:#604795}
+    .celebration h2{font-size:1.65rem;margin:10px 0}
+    .milestone{background:#fff7db;border-radius:15px;padding:16px;margin:18px 0;color:#785a20}
+    .student-bar{background:#fff;border:1px solid #e4e1fa;border-radius:15px;padding:12px 16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .subtabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+    .subtabs button{border:1px solid #e0dcf7;background:#fff;color:#5742bb;padding:9px 16px;border-radius:10px;font-weight:700}
+    .subtabs button.active{background:#6552cf;color:#fff;border-color:#6552cf}
+    table{width:100%;border-collapse:collapse;font-size:.92rem}
+    th,td{padding:10px 10px;border-bottom:1px solid #efeff8;text-align:left}
+    th{background:#f7f6ff;color:#4a408c;font-weight:700}
+    .table-wrap{overflow-x:auto}
+    @media(max-width:760px){
+      main{padding:18px 14px 60px}
+      .grid,.grid-4,.grid-2{grid-template-columns:1fr}
+      .hero{padding:24px}
+      .hero h1{font-size:1.5rem}
+      .heroicon{font-size:2.6rem}
+      .options{grid-template-columns:1fr}
+      header{padding:12px 14px}
+      nav{width:100%;overflow:auto;flex-wrap:nowrap}
+      nav button{white-space:nowrap}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>✦</span>星光錯題練習室</div>
+  <nav>
+    <button data-view="home" class="active">學習首頁</button>
+    <button data-view="practice">開始練習</button>
+    <button data-view="dashboard">成長紀錄</button>
+    <button data-view="teacher">教師後台</button>
+  </nav>
+</header>
+
+<main>
+  <div id="app"></div>
+</main>
+
+<footer>每一次練習，都是離理解更近的一步 ✨</footer>
+
+<script>
+/**
+ * 【重要設定】部署完成後，可將 GAS Web App 的 /exec 網址填入下方引號內。
+ * 學生開啟此網頁時便會自動連線；亦可於「教師後台 → 系統連線設定」中動態儲存，
+ * 或在網址後方加上 ?api=https://script.google.com/macros/s/.../exec。
+ */
+const DEFAULT_API_URL = '';
+
+const FALLBACK_BASE = [
+  {topic:'交通與方向',c:'交通工具與動詞',tip:'scooter、bike 搭配 ride；car 搭配 drive。',str:'先找交通工具，再想是騎乘還是駕駛。',q:[['My sister ___ a scooter to school.',['rides','drives','flies','sails'],0,'Q-BASE-001',''],['Dad ___ his car to work.',['rides','drives','walks','flies'],1,'Q-BASE-002','']]},
+  {topic:'交通與方向',c:'上下交通工具',tip:'汽車、計程車通常用 get in；公車、火車等較大的交通工具用 get on。',str:'先判斷交通工具的種類，再選 in 或 on。',q:[['Please get ___ the car.',['in','on','off','up'],0,'Q-BASE-003',''],['We get ___ the bus at the station.',['in','on','out','down'],1,'Q-BASE-004','']]},
+  {topic:'花費與價格',c:'價格與花費',tip:'price 是價格，搭配 high 或 low；物品本身才常用 expensive 或 cheap。',str:'先看主詞是價格，還是商品本身。',q:[['The price of the meal is too ___.',['expensive','high','cheap','cost'],1,'Q-BASE-005',''],['This restaurant is very ___.',['high','low','expensive','price'],2,'Q-BASE-006','']]},
+  {topic:'交通與方向',c:'搭乘交通工具',tip:'表示交通方式時，用 by 加交通工具，通常不加冠詞，例如 by metro。',str:'先辨認是在說搭乘方式；記住 by bus、by metro。',q:[['Amy goes to school ___ bus.',['on','by','in','with'],1,'Q-BASE-007',''],['We go downtown ___ metro.',['by','on','in','with'],0,'Q-BASE-008','']]},
+  {topic:'花費與價格',c:'花費句型 take',tip:'It takes 人 時間 to V，it 是形式主詞，真正的動作在 to V。',str:'看到 It 和時間，試著套入 It takes + 人 + 時間 + to V。',q:[['It ___ me two hours to finish the book.',['spent','took','paid','cost'],1,'Q-BASE-009',''],['It takes me ten minutes ___ home.',['walk','walking','to walk','walked'],2,'Q-BASE-010','']]},
+  {topic:'花費與價格',c:'花費句型 pay',tip:'人 pay 金額 for 物品；人 spend 時間或金錢 on 事物。',str:'先找主詞與介系詞，看到 for 可檢查 pay ... for。',q:[['I ___ 100 dollars for the book.',['paid','cost','took','was'],0,'Q-BASE-011',''],['She paid 50 dollars ___ the ticket.',['on','for','to','at'],1,'Q-BASE-012','']]},
+  {topic:'時間與未來',c:'未來時間',tip:'will 後面接原形動詞；be going to 後面也接原形動詞。',str:'找到 tomorrow 等未來時間線索，再檢查助動詞後的動詞形式。',q:[['I ___ my homework tomorrow.',['will do','will doing','am do','did'],0,'Q-BASE-013',''],['There ___ a party tomorrow.',['is going to be','will is','going to','was'],0,'Q-BASE-014','']]},
+  {topic:'時間與未來',c:'過去觀點的未來',tip:'從過去時間點看將來，可用 would 加原形動詞。',str:'先找主要動詞的時間，例如 knew；再判斷當時的未來。',q:[['She knew it ___ rain later.',['would','will','is','has'],0,'Q-BASE-015',''],['He thought the world ___ change.',['would','will','has','is'],0,'Q-BASE-016','']]},
+  {topic:'比較級與副詞',c:'最高級與語意',tip:'the least 表示「最不……」；意思要連同上下文判斷。',str:'先讀完整句子，再用中文確認 most 或 least 是否符合語意。',q:[['He talks all the time. He is the least ___ student.',['quiet','noisy','talkative','active'],0,'Q-BASE-017',''],['Price is the ___ important to her; she only cares about taste.',['least','most','more','much'],0,'Q-BASE-018','']]},
+  {topic:'比較級與副詞',c:'比較級的修飾',tip:'much 可以修飾比較級，例如 much cheaper；very 通常不直接修飾比較級。',str:'看到 -er 或 more，先辨認比較級，再選 much 等修飾語。',q:[['This bag is ___ cheaper than that one.',['very','much','more','most'],1,'Q-BASE-019',''],['Today is ___ colder than yesterday.',['much','very','most','many'],0,'Q-BASE-020','']]},
+  {topic:'比較級與副詞',c:'副詞修飾動詞',tip:'修飾 sing、dance 等動詞時通常使用副詞；good 的副詞是 well。',str:'先找被修飾的字：動詞用副詞，名詞常用形容詞。',q:[['Jane sings very ___.',['good','well','bestest','betterly'],1,'Q-BASE-021',''],['He is a ___ singer.',['well','good','quickly','beautifully'],1,'Q-BASE-022','']]},
+  {topic:'句型與動詞',c:'感官動詞',tip:'watch、see、feel 等感官動詞後可接「受詞＋原形動詞」，描述完整動作。',str:'找出感官動詞和受詞，再檢查後面是否為原形動詞。',q:[['I watched her ___ on the stage.',['dance','to dance','danced','dances'],0,'Q-BASE-023',''],['The cat felt the table ___.',['shake','to shake','shook','shakes'],0,'Q-BASE-024','']]},
+  {topic:'句型與動詞',c:'使役動詞 let',tip:'let 後接受詞和原形動詞：let someone do something。',str:'找到 let 和動作執行者，後面使用原形動詞。',q:[['Please let him ___ first.',['go','to go','goes','went'],0,'Q-BASE-025',''],['Mom lets me ___ music.',['play','to play','played','plays'],0,'Q-BASE-026','']]},
+  {topic:'句型與動詞',c:'ask 與不定詞',tip:'ask someone to do something 表示請某人做某事，與 let 的句型不同。',str:'先圈出主要動詞 ask，再使用「人＋to＋原形動詞」。',q:[['The teacher asked us ___ writing.',['to stop','stop','stopped','stopping'],0,'Q-BASE-027',''],['She asked me ___ the door.',['to close','close','closed','closing'],0,'Q-BASE-028','']]},
+  {topic:'單字與片語',c:'字義與上下文',tip:'blind 是失明的；deaf 是聽不見的；根據句中感官線索判斷。',str:'先找 cannot see 或 cannot hear，再對照字義。',q:[['He cannot hear, so he is ___.',['blind','deaf','slim','fashionable'],1,'Q-BASE-029',''],['She cannot see, so she is ___.',['blind','deaf','quiet','fit'],0,'Q-BASE-030','']]},
+  {topic:'單字與片語',c:'辨別 tell ... from',tip:'tell A from B 表示區分 A 和 B，並非「告訴」的意思。',str:'看到 tell A from B 時，先把整個片語一起理解。',q:[['I cannot ___ Tom from his twin.',['tell','say','speak','put'],0,'Q-BASE-031',''],['It is hard to tell this bird ___ that one.',['from','for','to','with'],0,'Q-BASE-032','']]},
+  {topic:'單字與片語',c:'片語 go out',tip:'燈光 go out 表示熄滅；句意若談到一片黑暗，可推知燈熄了。',str:'找 darkness 等語意線索，連同主詞判斷片語意思。',q:[['The lights ___ during the storm, so it was dark.',['went out','looked around','set up','took down'],0,'Q-BASE-033',''],['When the light goes out, the room becomes ___.',['dark','bright','loud','warm'],0,'Q-BASE-034','']]},
+  {topic:'交通與方向',c:'轉角與距離',tip:'go straight for two blocks 表示直走兩個街區；on the corner 表示在轉角。',str:'先區分距離和位置，再選適當介系詞。',q:[['Go straight ___ two blocks.',['for','on','at','by'],0,'Q-BASE-035',''],['The library is ___ the corner.',['on','for','by the','with'],0,'Q-BASE-036','']]}
+];
+
+const STORE_KEY = 'starlight-gas-v2';
+const API_KEY = 'starlight-api-url';
+const TEACHER_PIN_KEY = 'starlight-teacher-pin-session';
+
+const urlApi = new URLSearchParams(location.search).get('api');
+if (urlApi && urlApi.startsWith('http')) {
+  localStorage.setItem(API_KEY, urlApi.trim());
+}
+
+function getApiUrl() {
+  return (localStorage.getItem(API_KEY) || DEFAULT_API_URL || '').trim();
+}
+
+let state;
+try {
+  state = JSON.parse(localStorage.getItem(STORE_KEY)) || {};
+} catch {
+  state = {};
+}
+state.student = state.student || null;
+state.attempts = Array.isArray(state.attempts) ? state.attempts : [];
+state.pending = Array.isArray(state.pending) ? state.pending : [];
+
+let cloudBank = [];
+let dailyGoal = 30;
+let cloudStatus = getApiUrl() ? '連線中…' : '尚未設定雲端網址（使用內建題庫）';
+let view = 'home';
+let teacherTab = 'monitor';
+let teacherPin = sessionStorage.getItem(TEACHER_PIN_KEY) || '';
+let teacherData = null;
+let selected = null;
+let current = null;
+let answered = false;
+let topic = null;
+let syncing = false;
+
+const app = document.getElementById('app');
+const TOPIC_ICONS = ['🌈','🚌','💰','⏰','📊','🧩','📚','🔬','💡','✨'];
+
+function save() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+}
+
+function esc(x) {
+  return String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function dayKey(t = Date.now()) {
+  return new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Taipei', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(t));
+}
+
+function todayCount() {
+  const dk = dayKey();
+  return state.attempts.filter(a => dayKey(a.t) === dk).length;
+}
+
+function bank() {
+  return cloudBank.length ? cloudBank : FALLBACK_BASE;
+}
+
+function getTopicList() {
+  const set = new Set(bank().map(x => x.topic || '綜合練習'));
+  return ['全部主題', ...Array.from(set)];
+}
+
+function topicBank(name) {
+  if (!name || name === '全部主題') return bank();
+  return bank().filter(x => (x.topic || '綜合練習') === name);
+}
+
+function stats(c) {
+  const a = state.attempts.filter(x => x.c === c);
+  let streak = 0;
+  for (let i = a.length - 1; i >= 0 && a[i].ok; i--) streak++;
+  return {n: a.length, correct: a.filter(x => x.ok).length, streak};
+}
+
+function statusLabel(s) {
+  return s.n === 0 ? '尚未練習' : s.streak >= 3 ? '連續答對 3 題・持續觀察' : s.streak ? '練習中' : '需要再練習';
+}
+
+/* ==================== API 通訊（GAS 相容） ==================== */
+
+async function apiGet(action, params = {}) {
+  const base = getApiUrl();
+  if (!base) throw new Error('尚未設定 GAS Web App 網址');
+  const qs = new URLSearchParams({action, ...params}).toString();
+  const sep = base.includes('?') ? '&' : '?';
+  const r = await fetch(`${base}${sep}${qs}`, {cache: 'no-store'});
+  const json = await r.json();
+  if (!json.ok) throw new Error(json.error || '讀取失敗');
+  return json;
+}
+
+async function apiPost(action, payload = {}) {
+  const base = getApiUrl();
+  if (!base) throw new Error('尚未設定 GAS Web App 網址');
+  // 使用 text/plain 避開瀏覽器對 Apps Script 的 CORS OPTIONS 預檢
+  const r = await fetch(base, {
+    method: 'POST',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify({action, ...payload})
+  });
+  const json = await r.json();
+  if (!json.ok) throw new Error(json.error || '操作失敗');
+  return json;
+}
+
+async function loadCloudBank() {
+  if (!getApiUrl()) {
+    cloudStatus = '離線模式（使用內建題庫）';
+    return false;
+  }
+  try {
+    const res = await apiGet('getBank');
+    cloudBank = Array.isArray(res.items) ? res.items : [];
+    if (res.daily_goal) dailyGoal = Number(res.daily_goal) || 30;
+    cloudStatus = `已連線 Google 雲端題庫（${cloudBank.length} 個概念）`;
+    return true;
+  } catch (e) {
+    cloudStatus = '雲端連線失敗，暫用內建題庫';
+    return false;
+  }
+}
+
+async function syncPending(silent = true) {
+  if (syncing || !getApiUrl() || !state.student || !state.pending.length) return;
+  syncing = true;
+  try {
+    const batch = state.pending.slice(0, 100);
+    await apiPost('syncAttempts', {
+      student_id: state.student.student_id,
+      class_name: state.student.class_name,
+      seat_no: state.student.seat_no,
+      student_name: state.student.student_name,
+      attempts: batch
+    });
+    const sentTs = new Set(batch.map(x => `${x.c}|${x.t}`));
+    state.pending = state.pending.filter(x => !sentTs.has(`${x.c}|${x.t}`));
+    save();
+    if (!silent) alert('已成功同步作答紀錄到雲端試算表！');
+  } catch (e) {
+    if (!silent) alert('同步失敗：' + e.message);
+  } finally {
+    syncing = false;
+    updateStudentBarOnly();
+  }
+}
+
+async function fetchStudentHistory() {
+  if (!getApiUrl() || !state.student) return;
+  try {
+    const res = await apiGet('getStudentProgress', {student_id: state.student.student_id});
+    if (Array.isArray(res.attempts) && res.attempts.length) {
+      const merged = new Map();
+      [...res.attempts, ...state.attempts].forEach(a => merged.set(`${a.c}|${a.t}`, a));
+      state.attempts = Array.from(merged.values()).sort((a, b) => a.t - b.t);
+      save();
+    }
+  } catch {}
+}
+
+function updateStudentBarOnly() {
+  const el = document.getElementById('sync-badge');
+  if (!el) return;
+  if (!getApiUrl()) {
+    el.className = 'tag warn';
+    el.textContent = '尚未連線雲端';
+  } else if (state.pending.length) {
+    el.className = 'tag warn';
+    el.textContent = `待同步 ${state.pending.length} 筆`;
+  } else {
+    el.className = 'tag ok';
+    el.textContent = '紀錄已同步';
+  }
+}
+
+function renderStudentBar() {
+  if (!state.student) {
+    return `
+      <div class="card" style="border:1px solid #d5cef7;background:#faf9ff">
+        <div class="row" style="margin-bottom:8px">
+          <div>
+            <h3 style="margin:0">🙋 學生簽到（同步練習紀錄到老師後台）</h3>
+            <span class="muted small">輸入班級、座號與姓名，換平板也能保留進度。</span>
+          </div>
+          <span class="tag ${getApiUrl() ? 'ok' : 'warn'}">${getApiUrl() ? '雲端已連線' : '本機練習模式'}</span>
+        </div>
+        <div class="grid-4" style="margin:10px 0 0">
+          <div><label>班級</label><input id="stu-class" placeholder="例如 701"></div>
+          <div><label>座號</label><input id="stu-seat" placeholder="例如 05"></div>
+          <div><label>姓名</label><input id="stu-name" placeholder="例如 王小明"></div>
+          <div><label>驗證碼（選填）</label><input id="stu-pin" type="password" placeholder="若老師有設定"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <span id="stu-login-msg" class="muted small"></span>
+          <button class="btn" id="stu-login-btn">開始／切換學生</button>
+        </div>
+      </div>`;
+  }
+  return `
+    <div class="student-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="tag">${esc(state.student.class_name)} 班 ${esc(state.student.seat_no)} 號</span>
+        <b>${esc(state.student.student_name)}</b>
+        <span id="sync-badge" class="tag ${!getApiUrl() ? 'warn' : state.pending.length ? 'warn' : 'ok'}">
+          ${!getApiUrl() ? '尚未連線雲端' : state.pending.length ? `待同步 ${state.pending.length} 筆` : '紀錄已同步'}
+        </span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${state.pending.length && getApiUrl() ? '<button class="btn secondary small" id="manual-sync">立即同步</button>' : ''}
+        <button class="btn secondary small" id="stu-logout">切換學生</button>
+      </div>
+    </div>`;
+}
+
+function bindStudentBar() {
+  const loginBtn = document.getElementById('stu-login-btn');
+  if (loginBtn) {
+    loginBtn.onclick = async () => {
+      const cls = document.getElementById('stu-class').value.trim();
+      const seatRaw = document.getElementById('stu-seat').value.trim();
+      const name = document.getElementById('stu-name').value.trim();
+      const pin = document.getElementById('stu-pin').value.trim();
+      const msg = document.getElementById('stu-login-msg');
+      if (!cls || !seatRaw) {
+        msg.textContent = '請至少填寫班級與座號。';
+        return;
+      }
+      const seat = seatRaw.padStart(2, '0');
+      const sid = `${cls}-${seat}`;
+      const studentObj = {student_id: sid, class_name: cls, seat_no: seat, student_name: name || sid};
+
+      if (getApiUrl()) {
+        loginBtn.disabled = true;
+        msg.textContent = '正在驗證並讀取個人紀錄…';
+        try {
+          const res = await apiPost('verifyStudent', {...studentObj, pin});
+          state.student = res.student;
+          state.attempts = [];
+          state.pending = [];
+          save();
+          await fetchStudentHistory();
+          render();
+        } catch (e) {
+          msg.textContent = e.message;
+          loginBtn.disabled = false;
+        }
+      } else {
+        state.student = studentObj;
+        save();
+        render();
+      }
+    };
+  }
+  const syncBtn = document.getElementById('manual-sync');
+  if (syncBtn) syncBtn.onclick = () => syncPending(false);
+
+  const logoutBtn = document.getElementById('stu-logout');
+  if (logoutBtn) {
+    logoutBtn.onclick = async () => {
+      if (state.pending.length && getApiUrl()) await syncPending(true);
+      if (state.pending.length && !confirm(`還有 ${state.pending.length} 筆作答尚未上傳雲端，確定要切換學生嗎？`)) return;
+      state.student = null;
+      state.attempts = [];
+      state.pending = [];
+      save();
+      render();
+    };
+  }
+}
+
+/* ==================== 導覽與畫面 ==================== */
+
+function navigate(v) {
+  view = v;
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  render();
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => navigate(b.dataset.view));
+
+function render() {
+  if (view === 'home') homeView();
+  if (view === 'practice') practiceView();
+  if (view === 'dashboard') dashboardView();
+  if (view === 'teacher') teacherView();
+}
+
+function homeView() {
+  const concepts = bank().length;
+  const mastered = bank().filter(x => stats(x.c).streak >= 3).length;
+  const tc = todayCount();
+
+  app.innerHTML = `
+    ${renderStudentBar()}
+    <div class="hero">
+      <div>
+        <div class="eyebrow">A LITTLE PROGRESS EVERY DAY</div>
+        <h1>每一次練習，都是進步 ✨</h1>
+        <p>答錯沒關係，找到原因、換個方式再試一次。<br>一起把不熟悉，慢慢變成「我會了」！</p>
+      </div>
+      <div class="heroicon">🌟</div>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="muted">目前練習概念</div><strong class="big">${concepts}</strong><p>${bank().reduce((n, x) => n + x.q.length, 0)} 道四選一題目</p></div>
+      <div class="card"><div class="muted">累計完成作答</div><strong class="big">${state.attempts.length}</strong><p>每一次嘗試都值得肯定</p></div>
+      <div class="card"><div class="muted">連續答對達標</div><strong class="big">${mastered}</strong><p>同概念連對 3 題，仍需持續觀察</p></div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div><h3>今日練習目標</h3><span class="muted">每天至少 ${dailyGoal} 題，每 10 題為自己鼓掌一次！</span></div>
+        <strong class="big">${tc} / ${dailyGoal}</strong>
+      </div>
+      <div class="bar" style="margin-top:14px"><i style="width:${Math.min(tc / dailyGoal * 100, 100)}%"></i></div>
+      <p class="muted small">${tc >= dailyGoal ? '太棒了！今天的目標已達成！' : '已完成的每一題，都是進步的一步。'}</p>
+    </div>
+    <div class="sectionhead">
+      <div>
+        <h2>今天，從這裡開始</h2>
+        <p class="muted">優先安排需要再練習的概念，逐題給你解題提示。｜${esc(cloudStatus)}</p>
+      </div>
+      <button class="btn" id="start-btn">開始練習</button>
+    </div>
+    <div class="card">
+      <h3>你的學習路線</h3>
+      <div class="tags">
+        <span class="tag">① 簽到記錄進度</span>
+        <span class="tag">② 選擇主題作答</span>
+        <span class="tag">③ 看懂迷思與詳解</span>
+        <span class="tag">④ 自動同步雲端</span>
+      </div>
+    </div>`;
+  bindStudentBar();
+  document.getElementById('start-btn').onclick = () => navigate('practice');
+}
+
+function topicPicker() {
+  const names = getTopicList();
+  const tc = todayCount();
+  app.innerHTML = `
+    ${renderStudentBar()}
+    <div class="sectionhead">
+      <div>
+        <span class="tag">CHOOSE YOUR TOPIC</span>
+        <h2 style="margin-top:12px">今天想練習哪個主題？</h2>
+        <p class="muted">主題會自動依據老師發布的雲端題庫更新。</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div><h3>今日練習進度</h3><span class="muted">答錯也算一次認真練習。</span></div>
+        <strong class="big">${tc} / ${dailyGoal}</strong>
+      </div>
+      <div class="bar" style="margin-top:12px"><i style="width:${Math.min(tc / dailyGoal * 100, 100)}%"></i></div>
+    </div>
+    <div class="grid">
+      ${names.map((name, i) => {
+        const b = topicBank(name);
+        return `
+          <button class="card topic-card" data-topic="${esc(name)}">
+            <div class="topic-icon">${TOPIC_ICONS[i % TOPIC_ICONS.length]}</div>
+            <h3>${esc(name)}</h3>
+            <p>${b.length} 個概念 · ${b.reduce((n, x) => n + x.q.length, 0)} 道題目</p>
+            <span class="tag">選擇主題</span>
+          </button>`;
+      }).join('')}
+    </div>`;
+  bindStudentBar();
+  document.querySelectorAll('[data-topic]').forEach(b => {
+    b.onclick = () => {
+      topic = b.dataset.topic;
+      current = null;
+      selected = null;
+      answered = false;
+      practiceView();
+    };
+  });
+}
+
+function choose() {
+  const b = topicBank(topic || '全部主題');
+  if (!b.length) return null;
+  const ranked = b.map(x => ({x, s: stats(x.c)}));
+  ranked.sort((a, b) => {
+    const va = a.s.n === 0 ? 2 : a.s.streak >= 3 ? 4 : a.s.streak === 0 ? 0 : 1;
+    const vb = b.s.n === 0 ? 2 : b.s.streak >= 3 ? 4 : b.s.streak === 0 ? 0 : 1;
+    return va - vb || a.s.n - b.s.n || Math.random() - 0.5;
+  });
+  const x = ranked[0].x;
+  const last = state.attempts.filter(a => a.c === x.c).at(-1);
+  const idx = last && Number.isInteger(last.qi) ? ((last.qi + 1) % x.q.length) : Math.floor(Math.random() * x.q.length);
+  return {x, idx};
+}
+
+function practiceView() {
+  if (!topic) { topicPicker(); return; }
+  if (!current) current = choose();
+  if (!current) { topic = null; topicPicker(); return; }
+
+  const {x, idx} = current;
+  const q = x.q[idx];
+  const s = stats(x.c);
+  const tc = todayCount();
+
+  app.innerHTML = `
+    <div class="lesson">
+      ${renderStudentBar()}
+      <div class="row">
+        <span class="tag">${esc(topic)} · ${esc(x.c)}</span>
+        <button id="change-topic" class="btn secondary small">更換主題</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <span class="muted" id="daily-text">今日目標：${tc} / ${dailyGoal} 題</span>
+        <span class="muted small">每完成 10 題給你鼓勵 ✨</span>
+      </div>
+      <div class="progress"><i id="daily-bar" style="width:${Math.min(tc / dailyGoal * 100, 100)}%"></i></div>
+      <div class="card">
+        <div class="row">
+          <div class="muted">選出最適合的答案</div>
+          <div class="muted small">${esc(statusLabel(s))}</div>
+        </div>
+        <div class="question">${esc(q[0])}</div>
+        <div class="options">
+          ${q[1].map((o, i) => `<button class="opt" data-i="${i}"><b>${'ABCD'[i]}.</b> ${esc(o)}</button>`).join('')}
+        </div>
+        <div id="feedback"></div>
+        <div class="row" style="margin-top:20px">
+          <span class="muted small">先試著自己想一想，答錯也沒關係。</span>
+          <button id="submit" class="btn" disabled>送出答案</button>
+        </div>
+      </div>
+    </div>`;
+
+  bindStudentBar();
+  document.getElementById('change-topic').onclick = () => {
+    topic = null; current = null; selected = null; answered = false; practiceView();
+  };
+  document.querySelectorAll('.opt').forEach(b => {
+    b.onclick = () => {
+      if (answered) return;
+      selected = +b.dataset.i;
+      document.querySelectorAll('.opt').forEach(z => z.classList.toggle('selected', z === b));
+      document.getElementById('submit').disabled = false;
+    };
+  });
+
+  document.getElementById('submit').onclick = () => {
+    if (answered) {
+      selected = null;
+      answered = false;
+      current = choose();
+      practiceView();
+      return;
+    }
+    if (selected === null) return;
+    answered = true;
+
+    const ok = selected === Number(q[2]);
+    const rec = {
+      c: x.c,
+      qi: idx,
+      qid: q[3] || `${x.c}-${idx}`,
+      sel: selected,
+      ok,
+      t: Date.now()
+    };
+    state.attempts.push(rec);
+    state.pending.push(rec);
+    save();
+    updateStudentBarOnly();
+
+    // 每累計 3 筆未同步紀錄自動背景上傳
+    if (state.student && getApiUrl() && state.pending.length >= 3) {
+      syncPending(true);
+    }
+
+    const daily = todayCount();
+    document.querySelectorAll('.opt').forEach((z, i) => {
+      z.classList.remove('selected');
+      if (i === Number(q[2])) z.classList.add('correct');
+      else if (i === selected) z.classList.add('wrong');
+    });
+
+    const expHtml = q[4] ? `<p><b>單題詳解：</b>${esc(q[4])}</p>` : '';
+    document.getElementById('feedback').innerHTML = `
+      <div class="feedback">
+        <h3>${ok ? '答對了！繼續保持 🌟' : '沒關係，我們一起弄懂 💪'}</h3>
+        <p><b>正確答案：</b>${'ABCD'[Number(q[2])]}. ${esc(q[1][Number(q[2])])}</p>
+        ${expHtml}
+        <p><b>觀念與常見迷思：</b>${esc(x.tip)}</p>
+        <p><b>下次怎麼解：</b>${esc(x.str)}</p>
+      </div>
+      ${daily === dailyGoal ? `
+        <div class="celebration" role="status">
+          <div style="font-size:2rem">🎉 🌟 🏆 🌟 🎉</div>
+          <h2>太厲害了！今日目標達成！</h2>
+          <p>你完成了 ${dailyGoal} 題練習！每一次努力都讓你更有力量 👏</p>
+        </div>` : (daily > 0 && daily % 10 === 0 ? `
+        <div class="milestone" role="status">
+          <b>🌟 已完成 ${daily} 題！</b>
+          <p>${daily < dailyGoal ? '你願意持續練習，真的很棒！' : '超越今天的目標了！'}</p>
+        </div>` : '')}`;
+
+    document.getElementById('submit').textContent = '下一題';
+    document.getElementById('daily-text').textContent = `今日目標：${daily} / ${dailyGoal} 題`;
+    document.getElementById('daily-bar').style.width = Math.min(daily / dailyGoal * 100, 100) + '%';
+  };
+}
+
+function dashboardView() {
+  const a = state.attempts;
+  const total = a.length;
+  const correct = a.filter(x => x.ok).length;
+  const groups = Object.values(a.reduce((o, x) => {
+    const d = new Date(x.t).toLocaleDateString('zh-TW', {timeZone:'Asia/Taipei'});
+    (o[d] ??= {d, n:0, k:0}).n++;
+    if (x.ok) o[d].k++;
+    return o;
+  }, {})).slice(-8);
+
+  const chart = groups.length ? `
+    <svg viewBox="0 0 700 220" role="img" aria-label="每日作答正確率折線圖">
+      <line x1="45" y1="20" x2="45" y2="180" stroke="#d9dbea"/>
+      <line x1="45" y1="180" x2="680" y2="180" stroke="#d9dbea"/>
+      <text x="3" y="25" class="chart-label">100%</text>
+      <text x="12" y="184" class="chart-label">0%</text>
+      <polyline fill="none" stroke="#7662d9" stroke-width="4" points="${groups.map((g, i) => `${75 + i * (570 / Math.max(groups.length - 1, 1))},${180 - 160 * g.k / g.n}`).join(' ')}"/>
+      ${groups.map((g, i) => {
+        const x = 75 + i * (570 / Math.max(groups.length - 1, 1));
+        const y = 180 - 160 * g.k / g.n;
+        return `<circle cx="${x}" cy="${y}" r="6" fill="#7662d9"/>
+          <text x="${x}" y="${Math.max(15, y - 12)}" text-anchor="middle" class="chart-label">${Math.round(100 * g.k / g.n)}%</text>
+          <text x="${x}" y="202" text-anchor="middle" class="chart-label">${esc(g.d.slice(5))}</text>`;
+      }).join('')}
+    </svg>` : '<p class="muted">完成練習後，這裡會顯示每日正確率。</p>';
+
+  app.innerHTML = `
+    ${renderStudentBar()}
+    <div class="sectionhead">
+      <div><span class="tag">LEARNING JOURNEY</span><h2 style="margin-top:12px">一起看見成長</h2></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="muted">作答次數</div><strong class="big">${total}</strong></div>
+      <div class="card"><div class="muted">累計正確率</div><strong class="big">${total ? Math.round(correct / total * 100) + '%' : '—'}</strong></div>
+      <div class="card"><div class="muted">達連對 3 題的概念</div><strong class="big">${bank().filter(x => stats(x.c).streak >= 3).length}</strong></div>
+    </div>
+    <div class="card"><h3>每日作答正確率</h3>${chart}</div>
+    <div class="sectionhead"><h2>概念練習情形</h2></div>
+    <div class="card">
+      ${bank().map(x => {
+        const s = stats(x.c);
+        return `
+          <div class="concept">
+            <div class="row">
+              <b>${esc(x.topic || '綜合練習')}｜${esc(x.c)}</b>
+              <span class="muted small">${esc(statusLabel(s))} · ${s.correct}/${s.n} 題答對</span>
+            </div>
+            <div class="bar" style="margin-top:8px"><i style="width:${Math.min(s.streak / 3 * 100, 100)}%"></i></div>
+          </div>`;
+      }).join('')}
+    </div>`;
+  bindStudentBar();
+}
+
+/* ==================== 教師後台 ==================== */
+
+async function teacherView() {
+  if (!getApiUrl() || !teacherPin) {
+    app.innerHTML = `
+      <div class="sectionhead">
+        <div><span class="tag">TEACHER CONSOLE</span><h2 style="margin-top:12px">教師管理後台</h2></div>
+      </div>
+      <div class="card">
+        <h3>1. 系統連線設定（Google Apps Script Web App 網址）</h3>
+        <label>Web App URL（結尾為 /exec）</label>
+        <input id="t-api-url" value="${esc(getApiUrl())}" placeholder="https://script.google.com/macros/s/.../exec">
+        <div class="row" style="margin-top:10px">
+          <span id="t-api-msg" class="muted small"></span>
+          <button class="btn secondary small" id="t-save-api">儲存並測試連線</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>2. 教師密碼登入</h3>
+        <label>請輸入試算表「系統設定」中的 teacher_pin</label>
+        <input id="t-pin" type="password" placeholder="預設為 123456，請務必修改">
+        <div class="row" style="margin-top:12px">
+          <span id="t-login-msg" class="muted small"></span>
+          <button class="btn" id="t-login-btn">登入教師後台</button>
+        </div>
+      </div>`;
+
+    document.getElementById('t-save-api').onclick = async () => {
+      const u = document.getElementById('t-api-url').value.trim();
+      const msg = document.getElementById('t-api-msg');
+      if (!u.startsWith('http')) { msg.textContent = '請輸入正確的網址（以 https:// 開頭）'; return; }
+      localStorage.setItem(API_KEY, u);
+      msg.textContent = '測試連線中…';
+      try {
+        await apiGet('ping');
+        msg.textContent = '連線成功！請使用下方教師密碼登入。';
+        await loadCloudBank();
+      } catch (e) {
+        msg.textContent = '連線失敗：' + e.message;
+      }
+    };
+
+    document.getElementById('t-login-btn').onclick = async () => {
+      const u = document.getElementById('t-api-url').value.trim();
+      const p = document.getElementById('t-pin').value.trim();
+      const msg = document.getElementById('t-login-msg');
+      if (u) localStorage.setItem(API_KEY, u);
+      if (!getApiUrl()) { msg.textContent = '請先填寫 GAS Web App 網址。'; return; }
+      if (!p) { msg.textContent = '請輸入教師密碼。'; return; }
+      msg.textContent = '驗證中…';
+      try {
+        await apiPost('teacherLogin', {teacher_pin: p});
+        teacherPin = p;
+        sessionStorage.setItem(TEACHER_PIN_KEY, p);
+        await loadTeacherDashboard();
+      } catch (e) {
+        msg.textContent = e.message;
+      }
+    };
+    return;
+  }
+
+  if (!teacherData) {
+    app.innerHTML = `<div class="card"><p class="muted">正在載入學生練習數據與題庫…</p></div>`;
+    await loadTeacherDashboard();
+    return;
+  }
+
+  renderTeacherConsole();
+}
+
+async function loadTeacherDashboard(filters = {}) {
+  try {
+    teacherData = await apiPost('getTeacherOverview', {teacher_pin: teacherPin, ...filters});
+    renderTeacherConsole(filters);
+  } catch (e) {
+    if (/權限|密碼/.test(e.message)) {
+      teacherPin = '';
+      sessionStorage.removeItem(TEACHER_PIN_KEY);
+    }
+    app.innerHTML = `<div class="notice">無法載入後台資料：${esc(e.message)}</div><button class="btn secondary" id="t-retry">返回登入</button>`;
+    document.getElementById('t-retry').onclick = () => { teacherData = null; teacherView(); };
+  }
+}
+
+function renderTeacherConsole(filters = {}) {
+  const d = teacherData;
+  const sum = d.summary;
+
+  app.innerHTML = `
+    <div class="sectionhead">
+      <div>
+        <span class="tag">TEACHER CONSOLE</span>
+        <h2 style="margin-top:10px">教師管理後台</h2>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn secondary small" id="t-copy-link">複製學生專屬連結</button>
+        <button class="btn secondary small" id="t-logout">登出</button>
+      </div>
+    </div>
+    <div class="subtabs">
+      <button data-ttab="monitor" class="${teacherTab === 'monitor' ? 'active' : ''}">📊 學生練習監控</button>
+      <button data-ttab="bank" class="${teacherTab === 'bank' ? 'active' : ''}">📚 題庫管理與匯入</button>
+    </div>
+    <div id="t-tab-body"></div>`;
+
+  document.getElementById('t-logout').onclick = () => {
+    teacherPin = '';
+    teacherData = null;
+    sessionStorage.removeItem(TEACHER_PIN_KEY);
+    teacherView();
+  };
+
+  document.getElementById('t-copy-link').onclick = () => {
+    const shareUrl = `${location.origin}${location.pathname}?api=${encodeURIComponent(getApiUrl())}`;
+    navigator.clipboard?.writeText(shareUrl).then(() => {
+      alert('已複製學生專屬網址！學生點開即自動連線您的雲端試算表：\n' + shareUrl);
+    }).catch(() => prompt('請手動複製學生專屬網址：', shareUrl));
+  };
+
+  document.querySelectorAll('[data-ttab]').forEach(b => {
+    b.onclick = () => { teacherTab = b.dataset.ttab; renderTeacherConsole(filters); };
+  });
+
+  const body = document.getElementById('t-tab-body');
+
+  if (teacherTab === 'monitor') {
+    body.innerHTML = `
+      <div class="card">
+        <div class="grid-4" style="margin:0">
+          <div>
+            <label>篩選班級</label>
+            <select id="f-class">
+              <option value="">全部班級</option>
+              ${d.classes.map(c => `<option value="${esc(c)}" ${filters.class_name === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+            </select>
+          </div>
+          <div><label>起始日期</label><input type="date" id="f-from" value="${esc(filters.date_from || '')}"></div>
+          <div><label>結束日期</label><input type="date" id="f-to" value="${esc(filters.date_to || '')}"></div>
+          <div style="display:flex;align-items:end;gap:8px">
+            <button class="btn small" id="f-apply">套用篩選</button>
+            <button class="btn secondary small" id="f-csv">匯出 CSV</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="card"><div class="muted">總作答次數</div><strong class="big">${sum.total_attempts}</strong></div>
+        <div class="card"><div class="muted">平均正確率</div><strong class="big">${sum.avg_accuracy_pct}%</strong></div>
+        <div class="card"><div class="muted">活躍學生數</div><strong class="big">${sum.active_students}</strong></div>
+        <div class="card"><div class="muted">今日達標（${d.daily_goal}題）</div><strong class="big">${sum.goal_reached_students}</strong></div>
+      </div>
+      <div class="card">
+        <h3>⚠️ 全班最常答錯概念（Top 10）</h3>
+        ${d.weak_concepts.length ? d.weak_concepts.map(c => `
+          <div class="concept">
+            <div class="row">
+              <b>${esc(c.concept)}</b>
+              <span class="muted small">正確率 ${c.accuracy_pct}%（答錯 ${c.wrong} / 共 ${c.total} 題）</span>
+            </div>
+            <div class="bar" style="margin-top:6px"><i style="width:${c.accuracy_pct}%;background:${c.accuracy_pct < 60 ? '#e67e7e' : '#8c79e3'}"></i></div>
+          </div>`).join('') : '<p class="muted">目前尚無作答紀錄。</p>'}
+      </div>
+      <div class="card">
+        <h3>👩‍🎓 個別學生練習明細</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>班級</th><th>座號</th><th>姓名</th><th>今日題數</th><th>累計題數</th><th>正確率</th><th>今日狀態</th><th>最後練習</th></tr>
+            </thead>
+            <tbody>
+              ${d.students.length ? d.students.map(s => `
+                <tr>
+                  <td>${esc(s.class_name)}</td>
+                  <td>${esc(s.seat_no)}</td>
+                  <td><b>${esc(s.student_name)}</b></td>
+                  <td>${s.today_count}</td>
+                  <td>${s.total}</td>
+                  <td>${s.accuracy_pct}%</td>
+                  <td><span class="tag ${s.reached_goal ? 'ok' : 'warn'}">${s.reached_goal ? '已達標' : '努力中'}</span></td>
+                  <td class="small muted">${esc(s.last_active)}</td>
+                </tr>`).join('') : '<tr><td colspan="8" class="muted">尚無符合條件的學生作答紀錄。</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    document.getElementById('f-apply').onclick = () => {
+      loadTeacherDashboard({
+        class_name: document.getElementById('f-class').value,
+        date_from: document.getElementById('f-from').value,
+        date_to: document.getElementById('f-to').value
+      });
+    };
+
+    document.getElementById('f-csv').onclick = () => {
+      const header = ['學生ID','班級','座號','姓名','今日題數','累計題數','答對題數','正確率(%)','今日達標','最後練習時間'];
+      const rows = d.students.map(s => [
+        s.student_id, s.class_name, s.seat_no, s.student_name,
+        s.today_count, s.total, s.correct, s.accuracy_pct,
+        s.reached_goal ? '是' : '否', s.last_active
+      ]);
+      const csv = '\uFEFF' + [header, ...rows].map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `星光錯題練習室_學生報表_${d.today_key}.csv`;
+      a.click();
+    };
+    return;
+  }
+
+  /* ---- 題庫管理與匯入分頁 ---- */
+  body.innerHTML = `
+    <div class="card">
+      <h3>📥 貼上 AI Skill 產出的 JSON 一鍵匯入</h3>
+      <p class="muted small">使用專屬 Skill 將試卷照片轉為 JSON 後，貼到下方即可預覽並整批寫入 Google 試算表「題庫表」。</p>
+      <textarea id="json-import" spellcheck="false" placeholder='[{"topic":"交通與方向","c":"問路句型","tip":"...","str":"...","q":[["題幹",["A","B","C","D"],0,"","單題詳解"]]}]'></textarea>
+      <div class="grid-2" style="margin-top:10px">
+        <div>
+          <label>遇到同名概念時的處理方式</label>
+          <select id="import-mode">
+            <option value="upsert">覆蓋同名概念（建議）</option>
+            <option value="append">保留舊題並追加新題</option>
+          </select>
+        </div>
+        <div>
+          <label>匯入後狀態</label>
+          <select id="import-status">
+            <option value="published">立即發布給學生練習</option>
+            <option value="draft">先存為草稿（稍後再發布）</option>
+          </select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <span id="json-msg" class="muted small"></span>
+        <button class="btn" id="json-submit">檢查並匯入雲端試算表</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>➕ 手動新增／更新單一概念</h3>
+      <div class="grid-2">
+        <div><label>大主題分類（topic）</label><input id="ed-topic" placeholder="例如：交通與方向"></div>
+        <div><label>概念名稱（c）</label><input id="ed-concept" placeholder="例如：問路介系詞"></div>
+      </div>
+      <label>觀念與常見迷思（tip）</label>
+      <input id="ed-tip" placeholder="說明學生最容易混淆的觀念">
+      <label>下次解題方法（str）</label>
+      <input id="ed-str" placeholder="說明解題步驟">
+      <div id="ed-questions" style="margin-top:10px"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn secondary small" id="ed-add-q">新增一題</button>
+        <button class="btn" id="ed-save">儲存並發布到試算表</button>
+      </div>
+      <p id="ed-msg" class="muted small"></p>
+    </div>
+
+    <div class="card">
+      <h3>📋 雲端題庫清單（共 ${d.bank_concepts.length} 個概念）</h3>
+      ${d.bank_concepts.length ? d.bank_concepts.map(c => `
+        <div class="concept">
+          <div class="row">
+            <div>
+              <span class="tag ${c.status === 'published' ? 'ok' : 'warn'}">${c.status === 'published' ? '已發布' : '草稿'}</span>
+              <b style="margin-left:6px">${esc(c.topic)}｜${esc(c.c)}</b>
+              <span class="muted small">（${c.q.length} 題）</span>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="btn secondary small t-toggle" data-c="${esc(c.c)}" data-next="${c.status === 'published' ? 'draft' : 'published'}">
+                ${c.status === 'published' ? '轉為草稿' : '發布'}
+              </button>
+              <button class="btn danger small t-del" data-c="${esc(c.c)}">刪除</button>
+            </div>
+          </div>
+        </div>`).join('') : '<p class="muted">試算表內尚無題庫資料。</p>'}
+    </div>`;
+
+  // JSON 匯入事件
+  document.getElementById('json-submit').onclick = async () => {
+    const raw = document.getElementById('json-import').value.trim();
+    const msg = document.getElementById('json-msg');
+    if (!raw) { msg.textContent = '請先貼上 JSON 內容。'; return; }
+    let parsed;
+    try {
+      parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) parsed = [parsed];
+    } catch (e) {
+      msg.textContent = 'JSON 格式錯誤：' + e.message;
+      return;
+    }
+    const btn = document.getElementById('json-submit');
+    btn.disabled = true;
+    msg.textContent = '正在寫入 Google 試算表…';
+    try {
+      const res = await apiPost('importQuestions', {
+        teacher_pin: teacherPin,
+        mode: document.getElementById('import-mode').value,
+        default_status: document.getElementById('import-status').value,
+        items: parsed
+      });
+      msg.textContent = `匯入成功！共處理 ${res.concepts_count} 個概念、${res.questions_count} 道題目。`;
+      document.getElementById('json-import').value = '';
+      await loadCloudBank();
+      await loadTeacherDashboard(filters);
+    } catch (e) {
+      msg.textContent = '匯入失敗：' + e.message;
+      btn.disabled = false;
+    }
+  };
+
+  // 手動編輯器事件
+  const qsWrap = document.getElementById('ed-questions');
+  function addEdRow() {
+    const div = document.createElement('div');
+    div.className = 'concept ed-q';
+    div.innerHTML = `
+      <label>題幹</label><input class="ed-stem" placeholder="輸入題目">
+      <div class="grid-4" style="margin:6px 0">
+        <input class="ed-o0" placeholder="選項 A">
+        <input class="ed-o1" placeholder="選項 B">
+        <input class="ed-o2" placeholder="選項 C">
+        <input class="ed-o3" placeholder="選項 D">
+      </div>
+      <div class="grid-2">
+        <div><label>正確答案</label><select class="ed-ans"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
+        <div><label>單題詳解（選填）</label><input class="ed-exp" placeholder="可留空"></div>
+      </div>`;
+    qsWrap.appendChild(div);
+  }
+  addEdRow();
+  document.getElementById('ed-add-q').onclick = addEdRow;
+
+  document.getElementById('ed-save').onclick = async () => {
+    const topicVal = document.getElementById('ed-topic').value.trim() || '綜合練習';
+    const cVal = document.getElementById('ed-concept').value.trim();
+    const tipVal = document.getElementById('ed-tip').value.trim();
+    const strVal = document.getElementById('ed-str').value.trim();
+    const msg = document.getElementById('ed-msg');
+    const qArr = [];
+    let bad = false;
+    qsWrap.querySelectorAll('.ed-q').forEach(r => {
+      const stem = r.querySelector('.ed-stem').value.trim();
+      const opts = [0,1,2,3].map(i => r.querySelector(`.ed-o${i}`).value.trim());
+      const ans = Number(r.querySelector('.ed-ans').value);
+      const exp = r.querySelector('.ed-exp').value.trim();
+      if (!stem || opts.some(v => !v)) bad = true;
+      else qArr.push([stem, opts, ans, '', exp]);
+    });
+    if (!cVal || !tipVal || !strVal || bad || !qArr.length) {
+      msg.textContent = '請填寫概念名稱、迷思提示、解題方法及完整題目與 4 個選項。';
+      return;
+    }
+    msg.textContent = '正在儲存…';
+    try {
+      await apiPost('importQuestions', {
+        teacher_pin: teacherPin,
+        mode: 'upsert',
+        default_status: 'published',
+        items: [{topic: topicVal, c: cVal, tip: tipVal, str: strVal, q: qArr}]
+      });
+      await loadCloudBank();
+      await loadTeacherDashboard(filters);
+    } catch (e) {
+      msg.textContent = '儲存失敗：' + e.message;
+    }
+  };
+
+  // 上下架與刪除
+  body.querySelectorAll('.t-toggle').forEach(b => {
+    b.onclick = async () => {
+      await apiPost('updateConceptStatus', {teacher_pin: teacherPin, concept: b.dataset.c, status: b.dataset.next});
+      await loadCloudBank();
+      await loadTeacherDashboard(filters);
+    };
+  });
+  body.querySelectorAll('.t-del').forEach(b => {
+    b.onclick = async () => {
+      if (!confirm(`確定要刪除概念「${b.dataset.c}」底下的所有題目嗎？`)) return;
+      await apiPost('deleteConcept', {teacher_pin: teacherPin, concept: b.dataset.c});
+      await loadCloudBank();
+      await loadTeacherDashboard(filters);
+    };
+  });
+}
+
+window.addEventListener('beforeunload', () => {
+  if (state.pending.length && getApiUrl() && state.student) syncPending(true);
+});
+
+render();
+loadCloudBank().then(() => {
+  if (view === 'home' || (view === 'practice' && !current)) render();
+});
+</script>
+</body>
+</html>
